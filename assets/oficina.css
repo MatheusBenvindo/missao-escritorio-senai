@@ -1,0 +1,78 @@
+/* Camada visual "oficina": tudo o que se aperta parece tecla de teclado.
+   Carregada por último nas duas páginas; sobrepõe os estilos de base. */
+:root{--cap:light-dark(#FFFFFF,#22325F);--capb:light-dark(#B8C2D2,#3A4C7E);--capf:light-dark(#8E9BB2,#0F1A3A);--titulo:"Barlow Condensed","Arial Narrow",Inter,sans-serif}
+
+h1,h2,h3,.big,.pal,.cert .nome,.res,.stat em,.nivel,.missao b,.tile b,.doc b,.vit h3,.perg{font-family:var(--titulo);letter-spacing:0}
+.top h1{font-size:clamp(38px,5.6vw,60px);font-weight:700;line-height:1}
+.palco h2,.game h2{font-size:clamp(30px,3.6vw,42px);font-weight:700;line-height:1.05}
+.perg{font-size:clamp(22px,2.6vw,30px);font-weight:600;line-height:1.2}
+.big{font-weight:700}
+.kicker{text-transform:none;letter-spacing:0;font-size:15px;font-weight:600;color:#C9D6EE}
+.etq{text-transform:none;letter-spacing:0;font-size:16px;font-weight:700;color:var(--azul2)}
+:root[data-theme=dark] .etq{color:#8CB4FF}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .etq{color:#8CB4FF}}
+
+/* teclas */
+button,.chip{border-radius:7px;border:1px solid var(--capb);border-bottom:5px solid var(--capf);background:var(--cap);color:var(--ink);font-weight:700;transition:transform .06s,border-bottom-width .06s}
+button:active:not(:disabled),.chip:active{transform:translateY(3px);border-bottom-width:2px}
+.btn-p,button.btn-p{background:var(--lar);border-color:#C23D0C;border-bottom-color:#8E2C08;color:#fff}
+.chip{background:var(--cap);color:var(--ink);font-size:17px;padding:9px 15px;display:inline-flex;align-items:center;gap:8px}
+.chip.sel{background:#FFE6D9;border-color:var(--lar);border-bottom-color:#B23A0B;color:#14213D;transform:none}
+.fantasma{box-shadow:0 8px 0 rgba(20,33,61,.18)!important}
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+
+/* superfícies: menos cartão, mais bancada */
+.palco,.game{border-radius:8px;border:1px solid var(--line)}
+.tile{border-radius:6px;border:1px solid var(--line);border-top:4px solid var(--azul2);transition:border-color .12s}
+.tile:hover{transform:none;box-shadow:none;border-color:var(--azul2)}
+.tile i{color:var(--azul2)}
+:root[data-theme=dark] .tile i{color:#8CB4FF}
+.stat{border-radius:5px}
+.entrada{border-radius:6px;border-width:1px;border-bottom-width:3px}
+.flut{display:none!important}
+.xpbar{border-radius:2px;height:10px}.xpbar i{background:#FFB37A}
+.nivel{border-radius:5px}
+.missao{border-radius:6px;border-left:0;border-top:6px solid var(--lar)}
+.missao em{border-radius:7px;border:1px solid #C23D0C;border-bottom:5px solid #8E2C08}
+.missao:hover{transform:none}
+.doc{border-radius:4px}
+
+/* mapa de fases como fileira de teclas */
+.no b{border-radius:8px;width:50px;height:50px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-bottom:5px solid rgba(0,0,0,.25);font-family:var(--titulo);font-size:24px}
+.no.feito b{background:#fff;color:var(--azul2);border-color:#fff;border-bottom-color:#9FB3DB}
+.no.agora b{background:var(--lar);border-color:#fff;border-bottom-color:#8E2C08;animation:none}
+.no span{font-size:13px;font-weight:600}
+.trilha{height:2px;margin-bottom:22px}
+
+/* marcadores e alvos */
+.alvoz{border-radius:8px;border:2px solid #fff;border-bottom:5px solid #8E2C08;font-family:var(--titulo);font-size:24px;box-shadow:none}
+.alvoz.feito{border-bottom-color:#14532B;font-family:Inter,sans-serif;font-size:15px}
+.bola{background:var(--lar);border:4px solid #fff;box-shadow:0 0 0 2px var(--lar)}
+.caixa{border:1px solid var(--line);border-top:5px solid var(--azul2);border-radius:6px;background:var(--card)}
+.caixa h3{display:flex;align-items:center;gap:8px;font-size:24px}
+.caixa.quente,.zona.quente{outline:3px solid var(--lar);outline-offset:-3px}
+.caixa .dentro span{border-radius:5px}
+.chave{border:1px solid var(--line);border-left:8px solid var(--lar);border-radius:6px;text-align:left}
+.chave .pal{font-size:clamp(44px,8vw,76px);letter-spacing:.04em}
+details.prof{border:1px solid var(--line);border-radius:6px}
+.ico{border-radius:6px}.ico .e{color:var(--azul2);font-size:0}.ico .e .ic{width:54px;height:54px;stroke-width:1.6}
+.ico:nth-child(3n+2) .e{color:#B8860B}.ico .e.img{color:var(--claro)}.ico .e.mus{color:#8B3FB8}
+.ctx{border-radius:6px;box-shadow:0 6px 0 rgba(20,33,61,.15)}
+.ctx button{border:0;border-radius:4px;background:transparent;min-height:36px;transition:none}
+.ctx button:active{transform:none}
+.espera{justify-content:flex-start}
+.espera .ic{width:22px;height:22px}
+.pop{text-shadow:none;font-family:var(--titulo)}
+.vit .box{border-radius:8px;border:1px solid var(--line);border-top:8px solid var(--lar)}
+.rola p.seg{border-radius:4px}
+.ops button{border-radius:7px}
+.ops button.certa{border-bottom-color:#14532B}
+.mudo,.hud button{display:inline-flex;align-items:center;gap:6px}
+.taskb .ti{color:#14213D}.taskb .ti .ic{width:24px;height:24px}
+.tit .bt .ic{width:16px;height:16px;stroke-width:1.6}
+.cert{border-radius:6px;border-width:1px;border-top:10px solid var(--azul2)}
+.cert::before{display:none}
+.res .ic{width:28px;height:28px}
+.res .ok{color:var(--ok)}.res .no2{color:var(--err)}
+.missao i{text-transform:none;letter-spacing:0;font-size:15px;font-weight:600}
+.menu a{border-radius:6px;border-bottom-width:3px}
